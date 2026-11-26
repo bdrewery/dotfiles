@@ -25,6 +25,8 @@ setopt extended_history
 
 setopt hashcmds
 setopt hashdirs
+# `cmd # comment` will only run cmd
+setopt interactive_comments
 
 bindkey -e
 
