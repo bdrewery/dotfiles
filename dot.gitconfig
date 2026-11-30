@@ -43,9 +43,10 @@
 	enabled = true
 [init]
 	defaultBranch = main
-[include]
-	path = ~/.gitconfig.local
 [push]
 	default = matching
 #[blame]
 #	ignoreRevsFile = .git-blame-ignore-revs
+[include]
+	path = ~/.profile-repo/.state/gitconfig
+	path = ~/.gitconfig.local

@@ -165,6 +165,7 @@ if [ -f ~/.local.profile-repo ]; then
 		fi
 	done < ~/.local.profile-repo
 fi
+${D} install_local_gitconfig
 
 if [ -z "${D}" ] && which npm >/dev/null 2>&1; then
 	mkdir -p ~/.npm-global
