@@ -1,17 +1,20 @@
 #! /bin/sh
 
-: "${GEN_SSH_ALG:=mldsa44-ed25519}"
-alg="${GEN_SSH_ALG:?}"
-extra="${1-}"
-key_file="${HOME:?}/.ssh/id_$(echo "${alg}" | tr '-' '_')${extra:+.${extra}}"
-mkdir -p "${key_file%/*}"
-chmod 0700 "${key_file%/*}"
-if [ -e "${key_file:?}" ]; then
-	echo "Key already exists: ${key_file:?} ${key_file:?}.pub" >&2
-	cat "${key_file:?}.pub"
-	exit 0
-fi
-echo "Generating ${key_file:?} ${key_file:?}.pub" >&2
-if ssh-keygen -f "${key_file:?}" -t "${alg:?}" -C "${alg:?}-key-$(date +%Y%m%d) ${USER}@$(hostname -s)${extra:+ ${extra}}"; then
-	cat "${key_file:?}.pub"
-fi
+ALGS="mldsa44-ed25519 ed25519"
+for alg in ${ALGS:?}; do
+	extra="${1-}"
+	key_file="${HOME:?}/.ssh/id_$(echo "${alg}" | tr '-' '_')${extra:+.${extra}}"
+	mkdir -p "${key_file%/*}"
+	chmod 0700 "${key_file%/*}"
+	if [ -e "${key_file:?}" ]; then
+		echo "Key already exists: ${key_file:?} ${key_file:?}.pub" >&2
+		cat "${key_file:?}.pub"
+		continue
+	fi
+	echo "Generating ${key_file:?} ${key_file:?}.pub" >&2
+	if ssh-keygen -f "${key_file:?}" -t "${alg:?}" -C "${alg:?}-key-$(date +%Y%m%d) ${USER}@$(hostname -s)${extra:+ ${extra}}"; then
+		cat "${key_file:?}.pub"
+	else
+		echo "Failed to generate key: ${key_file:?}" >&2
+	fi
+done
