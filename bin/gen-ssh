@@ -1,6 +1,17 @@
 #! /bin/sh
 
-if [ -e ~/.ssh/id_ed25519 ]; then
+: "${GEN_SSH_ALG:=mldsa44-ed25519}"
+alg="${GEN_SSH_ALG:?}"
+extra="${1-}"
+key_file="${HOME:?}/.ssh/id_$(echo "${alg}" | tr '-' '_')${extra:+.${extra}}"
+mkdir -p "${key_file%/*}"
+chmod 0700 "${key_file%/*}"
+if [ -e "${key_file:?}" ]; then
+	echo "Key already exists: ${key_file:?} ${key_file:?}.pub" >&2
+	cat "${key_file:?}.pub"
 	exit 0
 fi
-ssh-keygen -t ed25519 -C "ed25519-key-$(date +%Y%m%d) ${USER}@$(hostname -s)"
+echo "Generating ${key_file:?} ${key_file:?}.pub" >&2
+if ssh-keygen -f "${key_file:?}" -t "${alg:?}" -C "${alg:?}-key-$(date +%Y%m%d) ${USER}@$(hostname -s)${extra:+ ${extra}}"; then
+	cat "${key_file:?}.pub"
+fi
