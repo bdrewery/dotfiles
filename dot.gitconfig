@@ -45,6 +45,9 @@
 	defaultBranch = main
 [push]
 	default = matching
+[gc]
+	reflogExpire = 180 days
+	reflogExpireUnreachable = 90 days
 #[blame]
 #	ignoreRevsFile = .git-blame-ignore-revs
 [include]
