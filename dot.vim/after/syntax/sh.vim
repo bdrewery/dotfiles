@@ -1,4 +1,4 @@
-" https://vi.stackexchange.com/questions/9387/how-do-i-enable-language-specific-syntax-inside-a-heredoc
+" https://vi.stackexchange.com/questions/19088/highlighting-another-syntax-in-a-shell-heredoc
 " safe b:current_syntax to restore it afterwards
 " Value could be 'sh', 'posix', 'ksh' or 'bash'
 let s:cs_safe = b:current_syntax
