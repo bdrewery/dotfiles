@@ -132,6 +132,8 @@ ${D} sync_dir dot.config .config
 ${D} install_claude_skills
 ${D} herdr_reload_config
 ${D} install_herdr_plugins
+${D} mkdir -p ~/.dolt
+${D} link_file dot.dolt/config_global.json .dolt/config_global.json
 ${D} mkdir -p ~/.tmux/plugins
 ${D} link_dir dot.tmux/plugins/tpm
 ${D} link_dir dot.tmux/plugins/tmux-resurrect
