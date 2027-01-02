@@ -106,3 +106,6 @@
 [submodule "dot.tmux/plugins/tmux-continuum"]
 	path = dot.tmux/plugins/tmux-continuum
 	url = https://github.com/bdrewery/tmux-continuum
+[submodule "dot.vim/bundle/llama.vim"]
+	path = dot.vim/bundle/llama.vim
+	url = https://github.com/ggml-org/llama.vim
