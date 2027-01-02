@@ -531,3 +531,10 @@ endif
 if filereadable(glob("~/.vimrc.local")) 
     source ~/.vimrc.local
 endif
+
+" llama.vim starts itself and takes <Tab>, so load it only where one of the
+" files above configures it.
+if !exists('g:llama_config')
+  let &runtimepath = pathogen#join(filter(pathogen#split(&runtimepath),
+        \ 'v:val !~# "/bundle/llama\\.vim$"'))
+endif
