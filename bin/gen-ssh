@@ -1,9 +1,9 @@
 #! /bin/sh
 
-ALGS="mldsa44-ed25519 ed25519"
+ALGS="mldsa44-ed25519 ecdsa:384"
 for alg in ${ALGS:?}; do
 	extra="${1-}"
-	key_file="${HOME:?}/.ssh/id_$(echo "${alg}" | tr '-' '_')${extra:+.${extra}}"
+	key_file="${HOME:?}/.ssh/id_$(echo "${alg}" | tr '[:punct:]' '_')${extra:+.${extra}}"
 	mkdir -p "${key_file%/*}"
 	chmod 0700 "${key_file%/*}"
 	if [ -e "${key_file:?}" ]; then
@@ -12,7 +12,17 @@ for alg in ${ALGS:?}; do
 		continue
 	fi
 	echo "Generating ${key_file:?} ${key_file:?}.pub" >&2
-	if ssh-keygen -f "${key_file:?}" -t "${alg:?}" -C "${alg:?}-key-$(date +%Y%m%d) ${USER}@$(hostname -s)${extra:+ ${extra}}"; then
+	case "${alg}" in
+	*:*)
+		bits="${alg#*:}"
+		alg="${alg%:*}"
+		;;
+	*)
+		bits=
+		;;
+	esac
+	if ssh-keygen -f "${key_file:?}" -t "${alg:?}" ${bits:+-b "${bits}"} \
+	    -C "${alg:?}-key-$(date +%Y%m%d) ${USER}@$(hostname -s)${extra:+ ${extra}}"; then
 		cat "${key_file:?}.pub"
 	else
 		echo "Failed to generate key: ${key_file:?}" >&2
